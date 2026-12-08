@@ -1,13 +1,8 @@
 
-const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
-console.log('VERIFICACIÓN DE VARIABLES:', {
-    DB_HOST: process.env.DB_HOST ? 'CONFIGURADO' : 'FALTA',
-    DB_NAME: process.env.DB_NAME ? 'CONFIGURADO' : 'FALTA',
-    DB_USER: process.env.DB_USER ? 'CONFIGURADO' : 'FALTA',
-    DB_PASSWORD: process.env.DB_PASSWORD ? 'CONFIGURADO' : 'FALTA'
-});
+// Forzar la inclusión del controlador SQL Server en Vercel
+const { Sequelize } = require('sequelize');
 
 const sequelize = new Sequelize(
     process.env.DB_NAME,
