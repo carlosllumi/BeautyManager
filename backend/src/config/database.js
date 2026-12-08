@@ -1,5 +1,7 @@
 
 const { Sequelize } = require('sequelize');
+const tedious = require('tedious');
+
 require('dotenv').config();
 
 const sequelize = new Sequelize(
