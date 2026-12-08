@@ -1,7 +1,5 @@
 
 const { Sequelize } = require('sequelize');
-const tedious = require('tedious');
-
 require('dotenv').config();
 
 const sequelize = new Sequelize(
@@ -13,8 +11,7 @@ const sequelize = new Sequelize(
         dialect: 'mssql',
         dialectOptions: {
             options: {
-                instanceName: process.env.DB_INSTANCE,
-                encrypt: false,
+                encrypt: true,
                 trustServerCertificate: true
             }
         },
