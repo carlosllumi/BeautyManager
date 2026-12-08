@@ -1,8 +1,11 @@
 
 require('dotenv').config();
 
-// Forzar la inclusión del controlador SQL Server en Vercel
+const tedious = require('tedious');
 const { Sequelize } = require('sequelize');
+
+console.log('TEDIOUS CARGADO:', typeof tedious.Connection);
+
 
 const sequelize = new Sequelize(
     process.env.DB_NAME,
@@ -11,13 +14,19 @@ const sequelize = new Sequelize(
     {
         host: process.env.DB_HOST,
         dialect: 'mssql',
+
+        // Entregar directamente el controlador a Sequelize
+        dialectModule: tedious,
+
         dialectOptions: {
             options: {
                 encrypt: true,
                 trustServerCertificate: true
             }
         },
+
         logging: false,
+
         pool: {
             max: 5,
             min: 0,
@@ -30,8 +39,10 @@ const sequelize = new Sequelize(
 async function conectarDB() {
     try {
         await sequelize.authenticate();
+
         console.log('SQL SERVER CONECTADO');
         console.log('Base de datos: BeautyManagerDB');
+
     } catch (error) {
         console.error('Error de conexión:', error.message);
         throw error;

@@ -22,20 +22,18 @@ export interface Usuario {
   correo: string;
 }
 
-export interface Usuario {
-  id_usuario: number;
-  nombre: string;
-  correo: string;
-}
-
 @Injectable({
   providedIn: 'root'
 })
 export class ClienteService {
+
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/api/clientes';
-  private usuariosApiUrl = 'http://localhost:3000/api/usuarios/clientes';
+  private apiUrl =
+    'https://beautymanager-backend.vercel.app/api/clientes';
+
+  private usuariosApiUrl =
+    'https://beautymanager-backend.vercel.app/api/usuarios/clientes';
 
   listarClientes(): Observable<Cliente[]> {
     return this.http.get<Cliente[]>(this.apiUrl);
@@ -44,12 +42,6 @@ export class ClienteService {
   listarUsuariosClientes(): Observable<Usuario[]> {
     return this.http.get<Usuario[]>(this.usuariosApiUrl);
   }
-
-  listarUsuarios(): Observable<Usuario[]> {
-  return this.http.get<Usuario[]>(
-    'http://localhost:3000/api/usuarios/clientes'
-  );
-}
 
   crearCliente(cliente: ClienteNuevo): Observable<unknown> {
     return this.http.post(this.apiUrl, cliente);
