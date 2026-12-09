@@ -7,7 +7,8 @@ const { conectarDB } = require('./src/config/database');
 const servicioRoutes = require('./src/routes/servicioRoutes');
 const clienteRoutes = require('./src/routes/clienteRoutes');
 const usuarioRoutes = require('./src/routes/usuarioRoutes');
-
+const empleadoRoutes = require('./src/routes/empleadoRoutes');
+const horarioRoutes = require('./src/routes/horarioRoutes');
 const app = express();
 
 app.use(cors({
@@ -23,6 +24,8 @@ app.use(express.json());
 app.use('/api/servicios', servicioRoutes);
 app.use('/api/clientes', clienteRoutes);
 app.use('/api/usuarios', usuarioRoutes);
+app.use('/api/empleados', empleadoRoutes);
+app.use('/api/horarios', horarioRoutes);
 
 // Ruta de prueba: no necesita conectarse a SQL Server
 app.get('/api/health', (req, res) => {

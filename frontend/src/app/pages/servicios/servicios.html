@@ -1,0 +1,103 @@
+
+<div class="servicios-container">
+
+  <h1>Gestión de servicios</h1>
+  <p>Administra los servicios de BeautyManager.</p>
+
+  <section class="formulario">
+    <h2>{{ editando ? 'Editar servicio' : 'Registrar servicio' }}</h2>
+
+    <form (ngSubmit)="guardar()">
+
+      <label>Nombre del servicio</label>
+      <input
+        type="text"
+        name="nombre"
+        [(ngModel)]="nuevoServicio.nombre"
+        placeholder="Ej: Corte de cabello"
+        required
+      />
+
+      <label>Precio ($)</label>
+      <input
+        type="number"
+        name="precio"
+        [(ngModel)]="nuevoServicio.precio"
+        min="0"
+        step="0.01"
+        required
+      />
+
+      <label>Duración (minutos)</label>
+      <input
+        type="number"
+        name="duracion_min"
+        [(ngModel)]="nuevoServicio.duracion_min"
+        min="1"
+        required
+      />
+
+      <button type="submit">
+        {{ editando ? 'Actualizar servicio' : 'Guardar servicio' }}
+      </button>
+
+      <button
+        *ngIf="editando"
+        type="button"
+        class="secundario"
+        (click)="limpiar()">
+        Cancelar
+      </button>
+
+    </form>
+
+    <p class="exito" *ngIf="mensaje">{{ mensaje }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section class="tabla-servicios">
+    <h2>Servicios registrados</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Servicio</th>
+          <th>Precio</th>
+          <th>Duración</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let servicio of servicios">
+          <td>{{ servicio.nombre }}</td>
+          <td>{{ servicio.precio | currency:'USD' }}</td>
+          <td>{{ servicio.duracion_min }} min</td>
+          <td>{{ servicio.activo ? 'Activo' : 'Inactivo' }}</td>
+          <td>
+            <button
+              *ngIf="servicio.activo"
+              type="button"
+              (click)="editar(servicio)">
+              Editar
+            </button>
+
+            <button
+              *ngIf="servicio.activo"
+              type="button"
+              class="secundario"
+              (click)="desactivar(servicio.id_servicio)">
+              Desactivar
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="servicios.length === 0">
+          <td colspan="5">No existen servicios registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>

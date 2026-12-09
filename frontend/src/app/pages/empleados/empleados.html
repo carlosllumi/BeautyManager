@@ -1,0 +1,230 @@
+
+<div class="empleados-container">
+
+  <h1>Gestión de empleados</h1>
+  <p>Administra los estilistas de BeautyManager.</p>
+
+  <!-- REGISTRO DE ESTILISTAS -->
+  <section class="formulario">
+
+    <h2>Registro de nuevos estilistas</h2>
+
+    <button
+      type="button"
+      class="principal"
+      (click)="mostrarRegistroEstilista = !mostrarRegistroEstilista">
+
+      {{ mostrarRegistroEstilista
+        ? 'Cerrar formulario'
+        : '+ Registrar estilista' }}
+
+    </button>
+
+    <form
+      *ngIf="mostrarRegistroEstilista"
+      (ngSubmit)="registrarEstilista()"
+      #formEstilista="ngForm">
+
+      <label>Nombre completo</label>
+
+      <input
+        type="text"
+        name="nombreEstilista"
+        [(ngModel)]="nuevoEstilista.nombre"
+        placeholder="Ej: María González"
+        required
+      />
+
+      <label>Correo electrónico</label>
+
+      <input
+        type="email"
+        name="correoEstilista"
+        [(ngModel)]="nuevoEstilista.correo"
+        placeholder="Ej: maria@beautymanager.com"
+        required
+      />
+
+      <label>Contraseña</label>
+
+      <input
+        type="password"
+        name="claveEstilista"
+        [(ngModel)]="nuevoEstilista.clave"
+        placeholder="Mínimo 8 caracteres"
+        minlength="8"
+        required
+      />
+
+      <button
+        type="submit"
+        class="principal"
+        [disabled]="formEstilista.invalid">
+        Guardar estilista
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- REGISTRO DE EMPLEADOS -->
+  <section class="formulario">
+
+    <h2>
+      {{ editando ? 'Editar empleado' : 'Registrar empleado' }}
+    </h2>
+
+    <form (ngSubmit)="guardarEmpleado()">
+
+      <label>Usuario estilista</label>
+
+      <select
+        name="id_usuario"
+        [(ngModel)]="nuevoEmpleado.id_usuario"
+        required>
+
+        <option [ngValue]="0" disabled>
+          Seleccione un estilista
+        </option>
+
+        <option
+          *ngFor="let usuario of usuarios"
+          [ngValue]="usuario.id_usuario">
+
+          {{ usuario.nombre }} - {{ usuario.correo }}
+
+        </option>
+
+      </select>
+
+      <label>Especialidad</label>
+
+      <input
+        type="text"
+        name="especialidad"
+        [(ngModel)]="nuevoEmpleado.especialidad"
+        placeholder="Ej: Diseño de color"
+        required
+      />
+
+      <button type="submit" class="principal">
+        {{ editando ? 'Actualizar empleado' : 'Guardar empleado' }}
+      </button>
+
+      <button
+        *ngIf="editando"
+        type="button"
+        class="secundario"
+        (click)="limpiar()">
+
+        Cancelar
+
+      </button>
+
+    </form>
+
+    <p *ngIf="usuarios.length === 0">
+      No existen usuarios estilistas disponibles.
+      Registra primero un estilista.
+    </p>
+
+  </section>
+
+
+  <!-- MENSAJES -->
+  <p class="exito" *ngIf="mensaje">
+    {{ mensaje }}
+  </p>
+
+  <p class="error" *ngIf="error">
+    {{ error }}
+  </p>
+
+
+  <!-- TABLA DE EMPLEADOS -->
+  <section class="tabla-empleados">
+
+    <h2>Empleados registrados</h2>
+
+    <p *ngIf="cargando">
+      Cargando empleados...
+    </p>
+
+    <div class="tabla-scroll" *ngIf="!cargando">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Empleado</th>
+            <th>Especialidad</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let empleado of empleados">
+
+            <td>
+              {{ empleado.id_empleado }}
+            </td>
+
+            <td>
+              {{ obtenerNombreUsuario(empleado.id_usuario) }}
+            </td>
+
+            <td>
+              {{ empleado.especialidad }}
+            </td>
+
+            <td>
+              {{ empleado.activo ? 'Activo' : 'Inactivo' }}
+            </td>
+
+            <td>
+
+              <button
+                *ngIf="empleado.activo"
+                type="button"
+                class="editar"
+                (click)="editar(empleado)">
+
+                Editar
+
+              </button>
+
+              <button
+                *ngIf="empleado.activo"
+                type="button"
+                class="desactivar"
+                (click)="desactivar(empleado.id_empleado)">
+
+                Desactivar
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="empleados.length === 0">
+
+            <td colspan="5">
+              No existen empleados registrados.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

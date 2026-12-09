@@ -1,0 +1,78 @@
+
+.servicios-container {
+  padding: 30px;
+  color: #153d68;
+
+  h1 {
+    font-size: 30px;
+  }
+
+  > p {
+    color: #64748b;
+    margin-bottom: 25px;
+  }
+}
+
+.formulario, .tabla-servicios {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  border-top: 4px solid #d4af37;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+  }
+}
+
+button {
+  padding: 11px 15px;
+  border: none;
+  border-radius: 7px;
+  background: #153d68;
+  color: white;
+  cursor: pointer;
+  margin: 3px;
+
+  &:hover {
+    background: #d4af37;
+    color: #153d68;
+  }
+}
+
+.secundario {
+  background: #64748b;
+  color: white;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+
+  th {
+    background: #153d68;
+    color: white;
+  }
+}
+
+.exito { color: green; }
+.error { color: red; }

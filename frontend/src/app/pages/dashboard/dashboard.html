@@ -1,7 +1,9 @@
 
 <div class="dashboard">
 
+  <!-- MENÚ LATERAL -->
   <aside class="sidebar">
+
     <div class="logo">
       <span>✦</span>
       <div>
@@ -12,30 +14,46 @@
 
     <p class="menu-title">MENÚ PRINCIPAL</p>
 
+    <nav>
 
-<nav>
-  <a routerLink="/" routerLinkActive="active"
-     [routerLinkActiveOptions]="{ exact: true }">
-    ⌂ &nbsp; Inicio
-  </a>
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        ⌂ &nbsp; Inicio
+      </a>
 
-  <a routerLink="/clientes" routerLinkActive="active">
-    ♙ &nbsp; Clientes
-  </a>
+      <a routerLink="/clientes" routerLinkActive="active">
+        ♙ &nbsp; Clientes
+      </a>
 
-  <a>✂ &nbsp; Servicios</a>
-  <a>♧ &nbsp; Empleados</a>
-  <a>▣ &nbsp; Citas</a>
-  <a>◷ &nbsp; Horarios</a>
-  <a>▤ &nbsp; Bloqueos de agenda</a>
-</nav>
+      <a routerLink="/servicios" routerLinkActive="active">
+        ✂ &nbsp; Servicios
+      </a>
 
+      <a routerLink="/empleados" routerLinkActive="active">
+        ♧ &nbsp; Empleados
+      </a>
+
+      <a routerLink="/citas" routerLinkActive="active">
+        ▣ &nbsp; Citas
+      </a>
+
+      <a routerLink="/horarios" routerLinkActive="active">
+        ◷ &nbsp; Horarios
+      </a>
+
+      <a routerLink="/bloqueos" routerLinkActive="active">
+        ▤ &nbsp; Bloqueos de agenda
+      </a>
+
+    </nav>
 
     <div class="sidebar-footer">
       BeautyManager © 2026
     </div>
+
   </aside>
 
+  <!-- CONTENIDO PRINCIPAL -->
   <section class="main-content">
 
     <header class="topbar">
@@ -51,27 +69,49 @@
         <p>Gestiona tu peluquería desde un solo lugar.</p>
       </div>
 
+      <!-- TARJETAS DEL DASHBOARD -->
       <section class="cards">
 
         <article class="card">
           <div class="icono">♙</div>
           <h3>Clientes</h3>
           <p>Administra la información de tus clientes.</p>
-          <span>Gestionar clientes →</span>
+          <a routerLink="/clientes">Gestionar clientes →</a>
         </article>
 
         <article class="card">
           <div class="icono">✂</div>
           <h3>Servicios</h3>
           <p>Controla los servicios y precios.</p>
-          <span>Gestionar servicios →</span>
+          <a routerLink="/servicios">Gestionar servicios →</a>
+        </article>
+
+        <article class="card">
+          <div class="icono">♧</div>
+          <h3>Empleados</h3>
+          <p>Administra estilistas y especialidades.</p>
+          <a routerLink="/empleados">Gestionar empleados →</a>
         </article>
 
         <article class="card">
           <div class="icono">▣</div>
           <h3>Citas</h3>
           <p>Organiza las citas de tus clientes.</p>
-          <span>Gestionar citas →</span>
+          <a routerLink="/citas">Gestionar citas →</a>
+        </article>
+
+        <article class="card">
+          <div class="icono">◷</div>
+          <h3>Horarios</h3>
+          <p>Configura los horarios de tus empleados.</p>
+          <a routerLink="/horarios">Gestionar horarios →</a>
+        </article>
+
+        <article class="card">
+          <div class="icono">▤</div>
+          <h3>Bloqueos de agenda</h3>
+          <p>Administra los períodos no disponibles.</p>
+          <a routerLink="/bloqueos">Gestionar bloqueos →</a>
         </article>
 
       </section>
@@ -79,4 +119,5 @@
     </main>
 
   </section>
+
 </div>
